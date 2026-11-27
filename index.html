@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة سلف شركة الرملي للمقاولات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    
+    /* شاشة تسجيل الدخول */
+    .login-wrapper {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+    .login-card {
+      background: var(--card); width: 100%; max-width: 400px; padding: 32px 24px;
+      border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); text-align: center;
+    }
+    .login-card h1 { margin: 0 0 8px; font-size: 22px; color: var(--primary); font-weight: 800; }
+    .login-card p { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+    
+    .form-group { text-align: right; margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 15px; outline: none; transition: 0.2s; background: #fff;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--primary-light); }
+    
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 15px;
+      font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-sm { width: auto; padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+
+    .error-msg {
+      background: #fee2e2; color: var(--danger); padding: 10px; border-radius: 8px;
+      font-size: 13px; margin-bottom: 16px; display: none; font-weight: 600;
+    }
+
+    /* لوحة التحكم */
+    .navbar {
+      background: var(--primary); color: #fff; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .navbar h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .user-badge {
+      display: flex; align-items: center; gap: 10px; font-size: 13px;
+      background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 99px;
+    }
+    .role-tag {
+      padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;
+    }
+    .role-admin { background: #22c55e; color: #052e16; }
+    .role-viewer { background: #facc15; color: #422006; }
+
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+
+    /* الإحصائيات */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card); padding: 20px; border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06); border-right: 4px solid var(--primary);
+    }
+    .stat-card.paid { border-right-color: var(--success); }
+    .stat-card.pending { border-right-color: var(--warning); }
+    .stat-card span { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .stat-card h3 { margin: 8px 0 0; font-size: 24px; font-weight: 800; }
+
+    /* البطاقات والنماذج */
+    .card {
+      background: var(--card); padding: 20px; border-radius: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 24px;
+    }
+    .card-title { margin: 0 0 16px; font-size: 17px; font-weight: 800; color: var(--primary); }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end;
+    }
+
+    /* البحث والجدول */
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .search-input {
+      padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+      width: 100%; max-width: 320px; font-size: 14px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #f8fafc; font-weight: 700; color: var(--muted); }
+    .status-badge {
+      padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; display: inline-block;
+    }
+    .status-unpaid { background: #fef3c7; color: #b45309; }
+    .status-paid { background: #dcfce7; color: #15803d; }
+    .actions { display: flex; gap: 6px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div id="loginView" class="login-wrapper">
+    <div class="login-card">
+      <h1>شركة الرملي للمقاولات</h1>
+      <p>نظام إدارة ومتابعة السلف المالية</p>
+      <div id="loginError" class="error-msg"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>اسم المستخدم</label>
+          <input type="text" id="usernameInput" placeholder="أدخل اسم المستخدم (مثلاً: Zuhair)" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="passwordInput" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn">تسجيل الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- لوحة التحكم الرئيسية -->
+  <div id="appView" class="hidden">
+    <header class="navbar">
+      <h2>سلف شركة الرملي للمقاولات</h2>
+      <div class="user-badge">
+        <span id="displayUsername"></span>
+        <span id="roleBadge" class="role-tag"></span>
+        <button class="btn btn-sm btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);" id="logoutBtn">خروج</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- بطاقات الملخص -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>إجمالي السلف المسجلة</span>
+          <h3 id="totalAll">0</h3>
+        </div>
+        <div class="stat-card pending">
+          <span>المبالغ غير المسددة (بذمة المستلمين)</span>
+          <h3 id="totalUnpaid">0</h3>
+        </div>
+        <div class="stat-card paid">
+          <span>إجمالي السلف المسددة</span>
+          <h3 id="totalPaid">0</h3>
+        </div>
+      </div>
+
+      <!-- نموذج إضافة سلفة (يظهر للمحاسب فقط) -->
+      <div id="adminPanel" class="card hidden">
+        <h3 class="card-title">+ تسجيل سلفة جديدة</h3>
+        <form id="advanceForm" class="form-grid">
+          <div class="form-group" style="margin:0;">
+            <label>اسم المستلم / الموظف</label>
+            <input type="text" id="empName" placeholder="الاسم الثلاثي" required />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>المبلغ</label>
+            <input type="number" id="amount" placeholder="0" min="1" step="any" required />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>المشروع / البيان</label>
+            <input type="text" id="projectNote" placeholder="اسم المشروع أو السبب" required />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label>التاريخ</label>
+            <input type="date" id="advanceDate" required />
+          </div>
+          <button type="submit" class="btn btn-primary" id="saveBtn">حفظ السلفة</button>
+        </form>
+      </div>
+
+      <!-- جدول السلف -->
+      <div class="card">
+        <div class="toolbar">
+          <h3 class="card-title" style="margin:0;">سجل السلف</h3>
+          <input type="text" id="searchInput" class="search-input" placeholder="بحث باسم المستلم أو المشروع..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم المستلم</th>
+                <th>المبلغ</th>
+                <th>المشروع / البيان</th>
+                <th>التاريخ</th>
+                <th>الحالة</th>
+                <th id="actionsHeader" class="hidden">الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="advancesTable">
+              <tr><td colspan="6" style="text-align:center; color:#64748b;">جاري تحميل البيانات...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // إعدادات الربط الخاصة بمشروعك
+    const firebaseConfig = {
+      apiKey: "AIzaSyAraZLwNYRA0FAV_WSTkL89Yd5HR1zijzY",
+      authDomain: "zyad-8b3cd.firebaseapp.com",
+      projectId: "zyad-8b3cd",
+      storageBucket: "zyad-8b3cd.firebasestorage.app",
+      messagingSenderId: "359442266367",
+      appId: "1:359442266367:web:3b040a7c3b2faf988834ca",
+      measurementId: "G-944H2V50DT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // اسم مستخدم المحاسب المعتمد
+    const ACCOUNTANT_USERNAME = "zuhair";
+    const DOMAIN_SUFFIX = "@alramli.local";
+
+    let isAccountant = false;
+    let allRecords = [];
+    let unsubscribeSnapshot = null;
+
+    // عناصر الواجهة
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const advanceDateInput = document.getElementById("advanceDate");
+    advanceDateInput.valueAsDate = new Date();
+
+    // تسجيل الدخول باستخدام اسم المستخدم
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.style.display = "none";
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري التحقق...";
+
+      let rawUser = document.getElementById("usernameInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const emailToLogin = rawUser.includes("@") ? rawUser : `${rawUser}${DOMAIN_SUFFIX}`;
+
+      try {
+        await signInWithEmailAndPassword(auth, emailToLogin, password);
+        loginForm.reset();
+        advanceDateInput.valueAsDate = new Date();
+      } catch (err) {
+        loginError.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
+        loginError.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تسجيل الدخول";
+      }
+    });
+
+    // تسجيل الخروج
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    // مراقبة حالة الجلسة والصلاحيات
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const cleanName = user.email.split("@")[0];
+        isAccountant = cleanName.toLowerCase() === ACCOUNTANT_USERNAME;
+
+        document.getElementById("displayUsername").textContent = cleanName;
+        const roleBadge = document.getElementById("roleBadge");
+        const adminPanel = document.getElementById("adminPanel");
+        const actionsHeader = document.getElementById("actionsHeader");
+
+        if (isAccountant) {
+          roleBadge.textContent = "محاسب (تحكم كامل)";
+          roleBadge.className = "role-tag role-admin";
+          adminPanel.classList.remove("hidden");
+          actionsHeader.classList.remove("hidden");
+        } else {
+          roleBadge.textContent = "مراقب (عرض فقط)";
+          roleBadge.className = "role-tag role-viewer";
+          adminPanel.classList.add("hidden");
+          actionsHeader.classList.add("hidden");
+        }
+
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        listenToAdvances();
+      } else {
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+        appView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    });
+
+    // الاستماع الفوري للبيانات من Firestore
+    function listenToAdvances() {
+      const q = query(collection(db, "advances"), orderBy("createdAt", "desc"));
+      unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
+        allRecords = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+        renderData();
+      }, (error) => {
+        console.error(error);
+        document.getElementById("advancesTable").innerHTML =
+          `<tr><td colspan="6" style="text-align:center; color:#dc2626;">تعذر تحميل البيانات، تأكد من نشر قواعد Firestore Rules.</td></tr>`;
+      });
+    }
+
+    // إضافة سلفة جديدة
+    document.getElementById("advanceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAccountant) return;
+
+      const saveBtn = document.getElementById("saveBtn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "جاري الحفظ...";
+
+      try {
+        await addDoc(collection(db, "advances"), {
+          empName: document.getElementById("empName").value.trim(),
+          amount: Number(document.getElementById("amount").value),
+          projectNote: document.getElementById("projectNote").value.trim(),
+          date: document.getElementById("advanceDate").value,
+          status: "unpaid",
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        advanceDateInput.valueAsDate = new Date();
+      } catch (err) {
+        alert("حدث خطأ أثناء الحفظ: تأكد من صلاحيات الحساب.");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "حفظ السلفة";
+      }
+    });
+
+    // تحديث الحالة أو الحذف (للمحاسب فقط)
+    window.toggleStatus = async (id, currentStatus) => {
+      if (!isAccountant) return;
+      const newStatus = currentStatus === "paid" ? "unpaid" : "paid";
+      await updateDoc(doc(db, "advances", id), { status: newStatus });
+    };
+
+    window.deleteRecord = async (id) => {
+      if (!isAccountant) return;
+      if (confirm("هل أنت متأكد من حذف هذه السلفة نهائياً؟")) {
+        await deleteDoc(doc(db, "advances", id));
+      }
+    };
+
+    // البحث الفوري
+    document.getElementById("searchInput").addEventListener("input", renderData);
+
+    // عرض الإحصائيات والجدول
+    function renderData() {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      let totalAll = 0, totalPaid = 0, totalUnpaid = 0;
+
+      allRecords.forEach(item => {
+        const val = Number(item.amount) || 0;
+        totalAll += val;
+        if (item.status === "paid") totalPaid += val;
+        else totalUnpaid += val;
+      });
+
+      document.getElementById("totalAll").textContent = totalAll.toLocaleString();
+      document.getElementById("totalPaid").textContent = totalPaid.toLocaleString();
+      document.getElementById("totalUnpaid").textContent = totalUnpaid.toLocaleString();
+
+      const filtered = allRecords.filter(item =>
+        (item.empName || "").toLowerCase().includes(term) ||
+        (item.projectNote || "").toLowerCase().includes(term)
+      );
+
+      const tbody = document.getElementById("advancesTable");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">لا توجد سجلات مطابقة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isPaid = item.status === "paid";
+        const badge = isPaid
+          ? `<span class="status-badge status-paid">مسددة</span>`
+          : `<span class="status-badge status-unpaid">غير مسددة</span>`;
+
+        const adminActions = isAccountant ? `
+          <td>
+            <div class="actions">
+              <button class="btn btn-sm ${isPaid ? 'btn-outline' : 'btn-success'}" onclick="toggleStatus('${item.id}', '${item.status}')">
+                ${isPaid ? 'إلغاء التسديد' : 'تسديد'}
+              </button>
+              <button class="btn btn-sm btn-danger" onclick="deleteRecord('${item.id}')">حذف</button>
+            </div>
+          </td>
+        ` : "";
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.empName)}</strong></td>
+            <td><strong>${Number(item.amount).toLocaleString()}</strong></td>
+            <td>${escapeHtml(item.projectNote)}</td>
+            <td>${escapeHtml(item.date)}</td>
+            <td>${badge}</td>
+            ${adminActions}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
