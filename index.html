@@ -140,8 +140,8 @@
       <div id="loginError" class="error-msg"></div>
       <form id="loginForm">
         <div class="form-group">
-          <label>اسم المستخدم</label>
-          <input type="text" id="usernameInput" placeholder="أدخل اسم المستخدم" required autocomplete="username" />
+          <label>اسم المستخدم أو البريد الإلكتروني</label>
+          <input type="text" id="usernameInput" placeholder="أدخل اسم المستخدم أو البريد" required autocomplete="username" />
         </div>
         <div class="form-group">
           <label>كلمة المرور</label>
@@ -253,7 +253,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const ACCOUNTANT_USERNAME = "zuhair";
+    const ACCOUNTANT_EMAIL = "zyadalaahu@gmail.com";
     const DOMAIN_SUFFIX = "@alramli.local";
 
     let isAccountant = false;
@@ -278,7 +278,7 @@
       btn.disabled = true;
       btn.textContent = "جاري التحقق...";
 
-      let rawUser = document.getElementById("usernameInput").value.trim();
+      const rawUser = document.getElementById("usernameInput").value.trim();
       const password = document.getElementById("passwordInput").value;
       const emailToLogin = rawUser.includes("@") ? rawUser : `${rawUser}${DOMAIN_SUFFIX}`;
 
@@ -299,8 +299,9 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        const cleanName = user.email.split("@")[0];
-        isAccountant = cleanName.toLowerCase() === ACCOUNTANT_USERNAME;
+        const emailLower = (user.email || "").toLowerCase();
+        const cleanName = emailLower.split("@")[0];
+        isAccountant = emailLower === ACCOUNTANT_EMAIL;
 
         document.getElementById("displayUsername").textContent = cleanName;
         const roleBadge = document.getElementById("roleBadge");
@@ -361,7 +362,7 @@
         e.target.reset();
         advanceDateInput.valueAsDate = new Date();
       } catch (err) {
-        alert("حدث خطأ أثناء الحفظ: تأكد من صلاحيات الحساب.");
+        alert("حدث خطأ أثناء الحفظ: تأكد من صلاحيات الحساب وقواعد Firestore.");
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = "حفظ السلفة";
@@ -371,13 +372,21 @@
     window.toggleStatus = async (id, currentStatus) => {
       if (!isAccountant) return;
       const newStatus = currentStatus === "paid" ? "unpaid" : "paid";
-      await updateDoc(doc(db, "advances", id), { status: newStatus });
+      try {
+        await updateDoc(doc(db, "advances", id), { status: newStatus });
+      } catch (err) {
+        alert("تعذر تحديث الحالة، تأكد من قواعد Firestore.");
+      }
     };
 
     window.deleteRecord = async (id) => {
       if (!isAccountant) return;
       if (confirm("هل أنت متأكد من حذف هذه السلفة نهائياً؟")) {
-        await deleteDoc(doc(db, "advances", id));
+        try {
+          await deleteDoc(doc(db, "advances", id));
+        } catch (err) {
+          alert("تعذر الحذف، تأكد من قواعد Firestore.");
+        }
       }
     };
 
