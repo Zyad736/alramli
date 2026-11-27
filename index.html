@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إدارة سلف شركة الرملي للمقاولات</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>سلف شركة الرملي للمقاولات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #1e3a8a;
@@ -14,220 +14,987 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warning: #d97706;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --warn: #d97706;
     }
-    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     /* شاشة تسجيل الدخول */
-    .login-wrapper {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     }
-    .login-card {
-      background: var(--card); width: 100%; max-width: 400px; padding: 32px 24px;
-      border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); text-align: center;
+
+    .login-box {
+      background: var(--card);
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 22px;
+      border-radius: 16px;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.24);
+      text-align: center;
     }
-    .login-card h1 { margin: 0 0 8px; font-size: 22px; color: var(--primary); font-weight: 800; }
-    .login-card p { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
-    
-    .form-group { text-align: right; margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-    .form-group input, .form-group select {
-      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px;
-      font-size: 15px; outline: none; transition: 0.2s; background: #fff;
+
+    .login-box h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
     }
-    .form-group input:focus, .form-group select:focus { border-color: var(--primary-light); }
-    
+
+    .login-box p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .err {
+      background: #fee2e2;
+      color: var(--bad);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+      text-align: right;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-align: right;
+      color: var(--text);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary-light);
+    }
+
     .btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 15px;
-      font-weight: 700; cursor: pointer; transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-light); }
-    .btn-sm { width: auto; padding: 6px 12px; font-size: 13px; border-radius: 8px; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
-
-    .error-msg {
-      background: #fee2e2; color: var(--danger); padding: 10px; border-radius: 8px;
-      font-size: 13px; margin-bottom: 16px; display: none; font-weight: 600;
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      transition: background-color 0.2s, opacity 0.2s;
     }
 
-    /* لوحة التحكم */
-    .navbar {
-      background: var(--primary); color: #fff; padding: 14px 20px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    .btn:hover {
+      background: var(--primary-light);
     }
-    .navbar h2 { margin: 0; font-size: 18px; font-weight: 800; }
-    .user-badge {
-      display: flex; align-items: center; gap: 10px; font-size: 13px;
-      background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 99px;
-    }
-    .role-tag {
-      padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;
-    }
-    .role-admin { background: #22c55e; color: #052e16; }
-    .role-viewer { background: #facc15; color: #422006; }
 
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
-
-    /* الإحصائيات */
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px; margin-bottom: 24px;
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
-    .stat-card {
-      background: var(--card); padding: 20px; border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06); border-right: 4px solid var(--primary);
-    }
-    .stat-card.paid { border-right-color: var(--success); }
-    .stat-card.pending { border-right-color: var(--warning); }
-    .stat-card span { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .stat-card h3 { margin: 8px 0 0; font-size: 24px; font-weight: 800; }
 
-    /* البطاقات والنماذج */
+    .btn.sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .btn.red {
+      background: var(--bad);
+    }
+
+    .btn.red:hover {
+      background: #b91c1c;
+    }
+
+    .btn.green {
+      background: var(--ok);
+    }
+
+    .btn.green:hover {
+      background: #15803d;
+    }
+
+    .btn.sec {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn.sec:hover {
+      background: #cbd5e1;
+    }
+
+    .btn.out {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+    }
+
+    .btn.out:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* تنسيق حقول التاريخ لتكون متناسقة وواضحة على الجوال والكمبيوتر */
+    input[type="date"] {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+      text-align: right;
+      direction: rtl;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .date-filter-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .date-filter-box input[type="date"] {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .clear-date-btn {
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .clear-date-btn:hover {
+      background: #fee2e2;
+      color: var(--bad);
+      border-color: #fecaca;
+    }
+
+    .demo-divider {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* الشريط العلوي */
+    nav {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: 99px;
+    }
+
+    .tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .tag.a {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .tag.v {
+      background: #facc15;
+      color: #422006;
+    }
+
+    /* منطقة ملخص السلفة */
+    .top-summary {
+      padding: 14px 14px 4px;
+    }
+
+    .summary-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 18px rgba(30, 58, 138, 0.25);
+    }
+
+    .adv-selector-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 620px) {
+      .adv-selector-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-box select {
+      margin: 0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+      font-weight: 700;
+    }
+
+    .summary-box select option {
+      color: #0f172a;
+      background: #fff;
+    }
+
+    .adv-info-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    /* بطاقتان متقابلتان: كم المصروف وكم المتبقي */
+    .facing-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .facing-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric-card small {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-bottom: 4px;
+    }
+
+    .metric-card b {
+      font-size: 24px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .neg {
+      color: #fecaca !important;
+    }
+
+    .status-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .banner-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .banner-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 9px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: #4ade80;
+      border-radius: 9px;
+      transition: width 0.3s ease;
+    }
+
+    /* الحاوية والبطاقات */
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 14px 44px;
+    }
+
     .card {
-      background: var(--card); padding: 20px; border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 24px;
-    }
-    .card-title { margin: 0 0 16px; font-size: 17px; font-weight: 800; color: var(--primary); }
-    .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
-    /* البحث والجدول */
-    .toolbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      margin-bottom: 16px; flex-wrap: wrap;
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
     }
-    .search-input {
-      padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px;
-      width: 100%; max-width: 320px; font-size: 14px;
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0 12px;
+      align-items: end;
     }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 650px; }
-    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); font-size: 14px; }
-    th { background: #f8fafc; font-weight: 700; color: var(--muted); }
-    .status-badge {
-      padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; display: inline-block;
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .status-unpaid { background: #fef3c7; color: #b45309; }
-    .status-paid { background: #dcfce7; color: #15803d; }
-    .actions { display: flex; gap: 6px; }
-    .hidden { display: none !important; }
+
+    .head h3 {
+      margin: 0;
+    }
+
+    .tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* شرائح تصفية التصنيفات */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .chip.on {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .list-subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .list-subbar input[type="search"] {
+      margin: 0;
+      width: 100%;
+      max-width: 260px;
+      min-height: 44px;
+    }
+
+    @media (max-width: 600px) {
+      .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .list-subbar input[type="search"],
+      .date-filter-box {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    /* جدول المصروفات */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .amt {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 0;
+      font-size: 14px;
+    }
+
+    /* سجل السلف للمراجعة والتدقيق */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 10px;
+    }
+
+    .audit-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audit-item.current {
+      border-color: var(--primary-light);
+      background: #eff6ff;
+    }
+
+    .audit-item b {
+      display: block;
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .audit-item small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .audit-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    /* إشعار ونافذة تأكيد مخصصة */
+    .notice {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 390px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      text-align: right;
+    }
+
+    .modal-card h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .modal-card p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+
+    /* كشف الطباعة الرسمي */
+    .print-sheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      nav,
+      .top-summary,
+      #adm,
+      #msgBox,
+      #expensesCard,
+      #auditCard,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        padding: 10px;
+        color: #000;
+      }
+
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .print-header h2 {
+        margin: 0 0 4px;
+        font-size: 20px;
+      }
+
+      .print-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+        border: 1px solid #cbd5e1;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 26px;
+        min-width: 0;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #64748b;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+
+      .sigs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        text-align: center;
+        margin-top: 24px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .sig-line {
+        margin-top: 34px;
+        border-top: 1px dashed #334155;
+        padding-top: 6px;
+        font-weight: 600;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- شاشة تسجيل الدخول -->
-  <div id="loginView" class="login-wrapper">
-    <div class="login-card">
+  <div id="loginView" class="login-wrap">
+    <div class="login-box">
       <h1>شركة الرملي للمقاولات</h1>
       <p>نظام إدارة ومتابعة السلف المالية</p>
-      <div id="loginError" class="error-msg"></div>
+      <div id="loginErr" class="err"></div>
+
       <form id="loginForm">
-        <div class="form-group">
-          <label>اسم المستخدم</label>
-          <input type="text" id="usernameInput" placeholder="أدخل اسم المستخدم (مثلاً: Zuhair)" required autocomplete="username" />
-        </div>
-        <div class="form-group">
-          <label>كلمة المرور</label>
-          <input type="password" id="passwordInput" placeholder="••••••••" required autocomplete="current-password" />
-        </div>
-        <button type="submit" class="btn btn-primary" id="loginBtn">تسجيل الدخول</button>
+        <label for="uInput">البريد الإلكتروني أو اسم المستخدم</label>
+        <input id="uInput" type="text" placeholder="zyadalaa@gmail.com أو اسم المستخدم" required autocomplete="username" />
+
+        <label for="pwInput">كلمة المرور</label>
+        <input id="pwInput" type="password" placeholder="••••••••" required autocomplete="current-password" />
+
+        <button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button>
       </form>
+
+      <div class="demo-divider">
+        <button class="btn sec" id="demoBtn" type="button">تجربة مباشرة بالبيانات (وضع تجريبي)</button>
+      </div>
     </div>
   </div>
 
-  <!-- لوحة التحكم الرئيسية -->
+  <!-- التطبيق الرئيسي -->
   <div id="appView" class="hidden">
-    <header class="navbar">
+    <nav>
       <h2>سلف شركة الرملي للمقاولات</h2>
-      <div class="user-badge">
-        <span id="displayUsername"></span>
-        <span id="roleBadge" class="role-tag"></span>
-        <button class="btn btn-sm btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);" id="logoutBtn">خروج</button>
+      <div class="who">
+        <span id="userLabel"></span>
+        <span id="roleTag" class="tag"></span>
+        <button class="btn sm out" id="logoutBtn" type="button">خروج</button>
       </div>
-    </header>
+    </nav>
 
-    <div class="container">
-      <!-- بطاقات الملخص -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>إجمالي السلف المسجلة</span>
-          <h3 id="totalAll">0</h3>
+    <!-- منطقة ملخص السلفة المختارة -->
+    <div class="top-summary">
+      <div class="summary-box">
+        <div class="adv-selector-row">
+          <div>
+            <label for="advPick" style="color:#e2e8f0;">رقم السلفة والتفاصيل</label>
+            <select id="advPick"></select>
+          </div>
+          <button
+            class="btn sm"
+            style="background:#ffffff; color:var(--primary); padding:10px 14px; font-weight:800;"
+            id="openNewAdvBtn"
+            type="button"
+          >
+            + إضافة سلفة جديدة
+          </button>
         </div>
-        <div class="stat-card pending">
-          <span>المبالغ غير المسددة (بذمة المستلمين)</span>
-          <h3 id="totalUnpaid">0</h3>
+
+        <div class="adv-info-bar">
+          <span><strong>البيان / العنوان:</strong> <span id="activeAdvTitle">-</span></span>
+          <span><strong>تاريخ السلفة:</strong> <span id="activeAdvDate">-</span></span>
+          <span><strong>المبلغ المستلم:</strong> <strong id="nIn">0</strong></span>
         </div>
-        <div class="stat-card paid">
-          <span>إجمالي السلف المسددة</span>
-          <h3 id="totalPaid">0</h3>
+
+        <!-- بطاقتان متقابلتان: كم المصروف وكم المتبقي -->
+        <div class="facing-metrics">
+          <div class="metric-card">
+            <small>كم المصروف</small>
+            <b id="nOut">0</b>
+          </div>
+          <div class="metric-card">
+            <small>كم المتبقي</small>
+            <b id="nLeft">0</b>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="status-banner hidden"></div>
+        <div class="bar"><i id="pctBar"></i></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="msgBox" class="notice"></div>
+
+      <!-- قسم المحاسب: إضافة سلفة جديدة وإضافة مصروف -->
+      <div id="adm" class="hidden">
+        <!-- نموذج إضافة سلفة جديدة -->
+        <div class="card hidden" id="newAdvCard">
+          <div class="head">
+            <h3>+ إضافة سلفة جديدة (تُحفظ السلف السابقة في سجل المراجعة والتدقيق)</h3>
+            <button class="btn sm sec" id="cancelNewAdvBtn" type="button">إغلاق</button>
+          </div>
+          <form id="advForm">
+            <div class="grid">
+              <div>
+                <label for="aNum">رقم / رمز السلفة</label>
+                <input id="aNum" type="text" placeholder="مثال: سلفة #3" required />
+              </div>
+              <div>
+                <label for="aTitle">البيان / العنوان</label>
+                <input id="aTitle" type="text" placeholder="مثال: سلفة مشروع الكرادة" required />
+              </div>
+              <div>
+                <label for="aAmount">المبلغ المستلم</label>
+                <input id="aAmount" type="number" min="1" step="any" placeholder="0" required />
+              </div>
+              <div>
+                <label for="aDate">التاريخ</label>
+                <input id="aDate" type="date" required />
+              </div>
+            </div>
+            <button class="btn" id="saveAdvBtn" type="submit">حفظ السلفة الجديدة وأرشفة السابقة للتدقيق</button>
+          </form>
+        </div>
+
+        <!-- نموذج إضافة مصروف بالحقول الأربعة المطلوبة -->
+        <div class="card">
+          <h3>− إضافة مصروف من السلفة الحالية</h3>
+          <form id="expForm">
+            <div class="grid">
+              <div>
+                <label for="eRecipient">المستلم</label>
+                <input id="eRecipient" type="text" placeholder="اسم المستلم" required />
+              </div>
+              <div>
+                <label for="eCat">نوع الصرف</label>
+                <select id="eCat"></select>
+              </div>
+              <div>
+                <label for="eDate">تاريخ الاستلام</label>
+                <input id="eDate" type="date" required />
+              </div>
+              <div>
+                <label for="eAmount">المبلغ</label>
+                <input id="eAmount" type="number" min="1" step="any" placeholder="0" required />
+              </div>
+            </div>
+            <button class="btn" id="saveExpBtn" type="submit">حفظ المصروف</button>
+          </form>
         </div>
       </div>
 
-      <!-- نموذج إضافة سلفة (يظهر للمحاسب فقط) -->
-      <div id="adminPanel" class="card hidden">
-        <h3 class="card-title">+ تسجيل سلفة جديدة</h3>
-        <form id="advanceForm" class="form-grid">
-          <div class="form-group" style="margin:0;">
-            <label>اسم المستلم / الموظف</label>
-            <input type="text" id="empName" placeholder="الاسم الثلاثي" required />
+      <!-- قائمة المصروفات مع شرائح التصفية والطباعة -->
+      <div class="card" id="expensesCard">
+        <div class="head">
+          <h3>المصروفات <span id="expAdvHeaderNote" style="font-size:13px; color:var(--muted);"></span></h3>
+          <div class="tools">
+            <button class="btn sm green" id="printBtn" type="button">طباعة</button>
+            <button class="btn sm red hidden" id="delAdvBtn" type="button">حذف السلفة</button>
           </div>
-          <div class="form-group" style="margin:0;">
-            <label>المبلغ</label>
-            <input type="number" id="amount" placeholder="0" min="1" step="any" required />
-          </div>
-          <div class="form-group" style="margin:0;">
-            <label>المشروع / البيان</label>
-            <input type="text" id="projectNote" placeholder="اسم المشروع أو السبب" required />
-          </div>
-          <div class="form-group" style="margin:0;">
-            <label>التاريخ</label>
-            <input type="date" id="advanceDate" required />
-          </div>
-          <button type="submit" class="btn btn-primary" id="saveBtn">حفظ السلفة</button>
-        </form>
-      </div>
-
-      <!-- جدول السلف -->
-      <div class="card">
-        <div class="toolbar">
-          <h3 class="card-title" style="margin:0;">سجل السلف</h3>
-          <input type="text" id="searchInput" class="search-input" placeholder="بحث باسم المستلم أو المشروع..." />
         </div>
+
+        <div class="chips" id="chips"></div>
+
+        <div class="list-subbar">
+          <div class="filter-controls">
+            <input id="searchInput" type="search" placeholder="بحث باسم المستلم..." />
+            <div class="date-filter-box" title="تصفية المصروفات حسب يوم محدد">
+              <input id="dateFilterInput" type="date" aria-label="تصفية حسب تاريخ الاستلام" />
+              <button type="button" id="clearDateBtn" class="clear-date-btn hidden" aria-label="مسح التاريخ" title="مسح التاريخ">✕</button>
+            </div>
+          </div>
+          <small id="countLabel" style="color:var(--muted); font-weight:700;"></small>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>اسم المستلم</th>
+                <th>تاريخ الاستلام</th>
+                <th>نوع الصرف</th>
+                <th>المستلم</th>
                 <th>المبلغ</th>
-                <th>المشروع / البيان</th>
-                <th>التاريخ</th>
-                <th>الحالة</th>
-                <th id="actionsHeader" class="hidden">الإجراءات</th>
+                <th id="actTh" class="hidden">إجراء</th>
               </tr>
             </thead>
-            <tbody id="advancesTable">
-              <tr><td colspan="6" style="text-align:center; color:#64748b;">جاري تحميل البيانات...</td></tr>
-            </tbody>
+            <tbody id="expBody"></tbody>
           </table>
         </div>
       </div>
+
+      <!-- سجل السلف للمراجعة والتدقيق -->
+      <div class="card" id="auditCard">
+        <div class="head">
+          <h3>سجل المراجعة والتدقيق</h3>
+          <button class="btn sm sec hidden" id="resetDemoBtn" type="button">إعادة ضبط بيانات التجربة</button>
+        </div>
+        <div class="audit-grid" id="auditLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- كشف الطباعة الرسمي -->
+  <div class="print-sheet" id="printSheet">
+    <div class="print-header">
+      <div>
+        <h2>شركة الرملي للمقاولات</h2>
+        <div>كشف رسمي لصرفيات السلفة المالية — للمراجعة والتدقيق</div>
+      </div>
+      <div id="pPrintDate"></div>
+    </div>
+
+    <div class="print-meta">
+      <div><strong>رقم السلفة:</strong> <span id="pNum">-</span></div>
+      <div><strong>البيان / العنوان:</strong> <span id="pTitle">-</span></div>
+      <div><strong>تاريخ السلفة:</strong> <span id="pDate">-</span></div>
+      <div><strong>المبلغ المستلم:</strong> <span id="pIn">0</span></div>
+      <div><strong>كم المصروف:</strong> <span id="pOut">0</span></div>
+      <div><strong>كم المتبقي:</strong> <span id="pLeft">0</span></div>
+    </div>
+
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>تاريخ الاستلام</th>
+          <th>نوع الصرف</th>
+          <th>المستلم</th>
+          <th>المبلغ</th>
+        </tr>
+      </thead>
+      <tbody id="pRows"></tbody>
+    </table>
+
+    <div class="sigs">
+      <div>محاسب الموقع<div class="sig-line">التوقيع والختم</div></div>
+      <div>مهندس المشروع<div class="sig-line">التوقيع والختم</div></div>
+      <div>المدير العام<div class="sig-line">التوقيع والختم</div></div>
+    </div>
+  </div>
+
+  <!-- نافذة تنبيه وتأكيد داخلية -->
+  <div id="uiModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h4 id="modalTitle">تنبيه</h4>
+      <p id="modalText"></p>
+      <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // إعدادات الربط الخاصة بمشروعك
     const firebaseConfig = {
       apiKey: "AIzaSyAraZLwNYRA0FAV_WSTkL89Yd5HR1zijzY",
       authDomain: "zyad-8b3cd.firebaseapp.com",
@@ -238,207 +1005,806 @@
       measurementId: "G-944H2V50DT"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
 
-    // اسم مستخدم المحاسب المعتمد
-    const ACCOUNTANT_USERNAME = "zyadalaahu";
-    const DOMAIN_SUFFIX = "@alramli.local";
+    try {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      firebaseReady = true;
+    } catch (initErr) {
+      console.error("Firebase initialization error:", initErr);
+      firebaseReady = false;
+    }
 
+    const ACCOUNTANT_EMAILS = ["zyadalaahu@gmail.com"];
+    const SUFFIX = "@alramli.local";
+    const CATS = ["أشخاص", "أكل", "مواد بناء"];
+    const STORAGE_KEY = "alramli_contracting_advances_v1";
+
+    function initialSampleData() {
+      return {
+        advances: [
+          {
+            id: "adv-2",
+            num: "سلفة #2",
+            title: "سلفة مشروع الكرادة",
+            amount: 4500000,
+            date: "2026-11-18",
+            archived: false
+          },
+          {
+            id: "adv-1",
+            num: "سلفة #1",
+            title: "سلفة موقع المنصور",
+            amount: 2500000,
+            date: "2026-11-02",
+            archived: true
+          }
+        ],
+        expenses: [
+          {
+            id: "exp-1",
+            advanceId: "adv-2",
+            recipient: "أبو علي — عمال الموقع",
+            cat: "أشخاص",
+            date: "2026-11-19",
+            amount: 850000
+          },
+          {
+            id: "exp-2",
+            advanceId: "adv-2",
+            recipient: "معمل الإسمنت والحديد",
+            cat: "مواد بناء",
+            date: "2026-11-20",
+            amount: 1400000
+          },
+          {
+            id: "exp-3",
+            advanceId: "adv-2",
+            recipient: "مطعم المدينة",
+            cat: "أكل",
+            date: "2026-11-21",
+            amount: 180000
+          },
+          {
+            id: "exp-4",
+            advanceId: "adv-1",
+            recipient: "مجهز المواد الإنشائية",
+            cat: "مواد بناء",
+            date: "2026-11-04",
+            amount: 1900000
+          },
+          {
+            id: "exp-5",
+            advanceId: "adv-1",
+            recipient: "كادر التنفيذ",
+            cat: "أشخاص",
+            date: "2026-11-06",
+            amount: 600000
+          }
+        ]
+      };
+    }
+
+    // حالة التطبيق
+    let mode = "none"; // "none" | "demo" | "firebase"
     let isAccountant = false;
-    let allRecords = [];
-    let unsubscribeSnapshot = null;
+    let advances = [];
+    let expenses = [];
+    let selectedAdvId = null;
+    let selectedCat = "الكل";
+    let searchQuery = "";
+    let dateFilter = "";
+    let unsubs = [];
 
-    // عناصر الواجهة
-    const loginView = document.getElementById("loginView");
-    const appView = document.getElementById("appView");
-    const loginForm = document.getElementById("loginForm");
-    const loginError = document.getElementById("loginError");
-    const advanceDateInput = document.getElementById("advanceDate");
-    advanceDateInput.valueAsDate = new Date();
+    const $ = id => document.getElementById(id);
+    const fmt = n => Number(n || 0).toLocaleString("en-US");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[m]));
 
-    // تسجيل الدخول باستخدام اسم المستخدم
-    loginForm.addEventListener("submit", async (e) => {
+    function getLocalDateISO() {
+      try {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      } catch {
+        return "2026-11-28";
+      }
+    }
+
+    function nextAdvanceCode() {
+      return `سلفة #${advances.length + 1}`;
+    }
+
+    function setDefaultDates() {
+      const today = getLocalDateISO();
+      $("aDate").value = today;
+      $("eDate").value = today;
+      if (!$("aNum").value) {
+        $("aNum").value = nextAdvanceCode();
+      }
+    }
+
+    function showNotice(msg) {
+      const box = $("msgBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(showNotice._timer);
+      showNotice._timer = setTimeout(() => {
+        box.style.display = "none";
+      }, 4200);
+    }
+
+    function openModal(text, isConfirm = false) {
+      return new Promise(resolve => {
+        $("modalTitle").textContent = isConfirm ? "تأكيد الإجراء" : "تنبيه";
+        $("modalText").textContent = text;
+        const actions = $("modalActions");
+        actions.innerHTML = "";
+
+        const finish = result => {
+          $("uiModal").classList.add("hidden");
+          resolve(result);
+        };
+
+        if (isConfirm) {
+          const okBtn = document.createElement("button");
+          okBtn.type = "button";
+          okBtn.className = "btn sm red";
+          okBtn.textContent = "تأكيد";
+          okBtn.addEventListener("click", () => finish(true));
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "btn sm sec";
+          cancelBtn.textContent = "إلغاء";
+          cancelBtn.addEventListener("click", () => finish(false));
+
+          actions.append(okBtn, cancelBtn);
+        } else {
+          const okBtn = document.createElement("button");
+          okBtn.type = "button";
+          okBtn.className = "btn sm";
+          okBtn.textContent = "حسناً";
+          okBtn.addEventListener("click", () => finish(true));
+          actions.append(okBtn);
+        }
+
+        $("uiModal").classList.remove("hidden");
+      });
+    }
+
+    function loadStoredData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return initialSampleData();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.advances) || !Array.isArray(parsed.expenses)) {
+          return initialSampleData();
+        }
+        return parsed;
+      } catch (err) {
+        console.error("Local storage load error:", err);
+        return initialSampleData();
+      }
+    }
+
+    function saveStoredData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ advances, expenses }));
+      } catch (err) {
+        console.error("Local storage save error:", err);
+      }
+    }
+
+    // تهيئة القائمة المحصورة للتصنيفات الثلاثة والتواريخ المحلية
+    $("eCat").innerHTML = CATS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    setDefaultDates();
+
+    // الدخول الفوري بالبيانات التجريبية
+    function startDemoMode() {
+      try {
+        mode = "demo";
+        isAccountant = true;
+        const stored = loadStoredData();
+        advances = stored.advances;
+        expenses = stored.expenses;
+        selectedAdvId = advances[0]?.id || null;
+        selectedCat = "الكل";
+        searchQuery = "";
+        dateFilter = "";
+        $("searchInput").value = "";
+        $("dateFilterInput").value = "";
+        $("clearDateBtn").classList.add("hidden");
+        $("aNum").value = nextAdvanceCode();
+
+        $("userLabel").textContent = "وضع تجريبي (حفظ محلي)";
+        $("roleTag").textContent = "محاسب";
+        $("roleTag").className = "tag a";
+        $("adm").classList.remove("hidden");
+        $("delAdvBtn").classList.remove("hidden");
+        $("actTh").classList.remove("hidden");
+        $("resetDemoBtn").classList.remove("hidden");
+
+        $("loginView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
+        renderAll();
+        showNotice("تم فتح الوضع التجريبي بنجاح مع حفظ تلقائي للبيانات.");
+      } catch (err) {
+        console.error("Demo mode error:", err);
+        openModal("حدث خطأ أثناء تشغيل الوضع التجريبي.");
+      }
+    }
+
+    $("demoBtn").addEventListener("click", startDemoMode);
+
+    // تسجيل الدخول عبر Firebase Auth
+    $("loginForm").addEventListener("submit", async e => {
       e.preventDefault();
-      loginError.style.display = "none";
-      const btn = document.getElementById("loginBtn");
+      $("loginErr").style.display = "none";
+
+      if (!firebaseReady || !auth) {
+        $("loginErr").textContent = "خدمة Firebase غير متاحة حالياً، يمكنك استخدام التجربة المباشرة بالبيانات.";
+        $("loginErr").style.display = "block";
+        return;
+      }
+
+      const btn = $("loginBtn");
       btn.disabled = true;
       btn.textContent = "جاري التحقق...";
 
-      let rawUser = document.getElementById("usernameInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      const emailToLogin = rawUser.includes("@") ? rawUser : `${rawUser}${DOMAIN_SUFFIX}`;
+      const rawUser = $("uInput").value.trim();
+      const pw = $("pwInput").value;
+      const email = rawUser.includes("@") ? rawUser : `${rawUser}${SUFFIX}`;
 
       try {
-        await signInWithEmailAndPassword(auth, emailToLogin, password);
-        loginForm.reset();
-        advanceDateInput.valueAsDate = new Date();
-      } catch (err) {
-        loginError.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
-        loginError.style.display = "block";
+        await signInWithEmailAndPassword(auth, email, pw);
+        e.target.reset();
+        setDefaultDates();
+      } catch {
+        $("loginErr").textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
+        $("loginErr").style.display = "block";
       } finally {
         btn.disabled = false;
         btn.textContent = "تسجيل الدخول";
       }
     });
 
-    // تسجيل الخروج
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-    // مراقبة حالة الجلسة والصلاحيات
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        const cleanName = user.email.split("@")[0];
-        isAccountant = cleanName.toLowerCase() === ACCOUNTANT_USERNAME;
-
-        document.getElementById("displayUsername").textContent = cleanName;
-        const roleBadge = document.getElementById("roleBadge");
-        const adminPanel = document.getElementById("adminPanel");
-        const actionsHeader = document.getElementById("actionsHeader");
-
-        if (isAccountant) {
-          roleBadge.textContent = "محاسب (تحكم كامل)";
-          roleBadge.className = "role-tag role-admin";
-          adminPanel.classList.remove("hidden");
-          actionsHeader.classList.remove("hidden");
+    $("logoutBtn").addEventListener("click", async () => {
+      try {
+        if (mode === "firebase" && auth) {
+          await signOut(auth);
         } else {
-          roleBadge.textContent = "مراقب (عرض فقط)";
-          roleBadge.className = "role-tag role-viewer";
-          adminPanel.classList.add("hidden");
-          actionsHeader.classList.add("hidden");
+          mode = "none";
+          isAccountant = false;
+          $("appView").classList.add("hidden");
+          $("loginView").classList.remove("hidden");
         }
-
-        loginView.classList.add("hidden");
-        appView.classList.remove("hidden");
-        listenToAdvances();
-      } else {
-        if (unsubscribeSnapshot) unsubscribeSnapshot();
-        appView.classList.add("hidden");
-        loginView.classList.remove("hidden");
+      } catch (err) {
+        console.error("Logout error:", err);
       }
     });
 
-    // الاستماع الفوري للبيانات من Firestore
-    function listenToAdvances() {
-      const q = query(collection(db, "advances"), orderBy("createdAt", "desc"));
-      unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
-        allRecords = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
-        renderData();
-      }, (error) => {
-        console.error(error);
-        document.getElementById("advancesTable").innerHTML =
-          `<tr><td colspan="6" style="text-align:center; color:#dc2626;">تعذر تحميل البيانات، تأكد من نشر قواعد Firestore Rules.</td></tr>`;
+    // مراقبة حالة جلسة Firebase والمزامنة مع Firestore
+    if (firebaseReady && auth && db) {
+      onAuthStateChanged(auth, user => {
+        unsubs.forEach(fn => {
+          try { fn(); } catch {}
+        });
+        unsubs = [];
+
+        if (!user) {
+          if (mode === "firebase") {
+            mode = "none";
+            isAccountant = false;
+            $("appView").classList.add("hidden");
+            $("loginView").classList.remove("hidden");
+          }
+          return;
+        }
+
+        mode = "firebase";
+        const emailLower = (user.email || "").toLowerCase();
+        isAccountant = ACCOUNTANT_EMAILS.includes(emailLower);
+
+        $("userLabel").textContent = emailLower.endsWith(SUFFIX) ? emailLower.split("@")[0] : user.email;
+        $("roleTag").textContent = isAccountant ? "محاسب (تحكم كامل)" : "مراقب (عرض فقط)";
+        $("roleTag").className = "tag " + (isAccountant ? "a" : "v");
+        $("adm").classList.toggle("hidden", !isAccountant);
+        $("delAdvBtn").classList.toggle("hidden", !isAccountant);
+        $("actTh").classList.toggle("hidden", !isAccountant);
+        $("resetDemoBtn").classList.add("hidden");
+
+        $("loginView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
+
+        const onSnapshotError = () => {
+          $("expBody").innerHTML = `<tr><td colspan="5" class="empty" style="color:var(--bad);">تعذر تحميل البيانات من Firestore، تأكد من صلاحيات وقواعد Firestore.</td></tr>`;
+        };
+
+        try {
+          unsubs.push(
+            onSnapshot(query(collection(db, "advances"), orderBy("date", "desc")), snap => {
+              advances = snap.docs.map((d, idx) => {
+                const data = d.data() || {};
+                return {
+                  id: d.id,
+                  num: data.num || data.advNumber || `سلفة #${idx + 1}`,
+                  title: data.title || data.project || data.projectNote || "سلفة مالية",
+                  amount: Number(data.amount) || 0,
+                  date: data.date || getLocalDateISO(),
+                  archived: Boolean(data.archived)
+                };
+              });
+              if (!$("aNum").value) $("aNum").value = nextAdvanceCode();
+              renderAll();
+            }, onSnapshotError),
+            onSnapshot(query(collection(db, "expenses"), orderBy("date", "desc")), snap => {
+              expenses = snap.docs.map(d => {
+                const data = d.data() || {};
+                const rawCat = data.cat || "أشخاص";
+                return {
+                  id: d.id,
+                  advanceId: data.advanceId,
+                  recipient: data.recipient || data.text || "-",
+                  cat: CATS.includes(rawCat) ? rawCat : "أشخاص",
+                  date: data.date || getLocalDateISO(),
+                  amount: Number(data.amount) || 0
+                };
+              });
+              renderAll();
+            }, onSnapshotError)
+          );
+        } catch (err) {
+          console.error("Firestore subscribe error:", err);
+          onSnapshotError();
+        }
       });
     }
 
-    // إضافة سلفة جديدة
-    document.getElementById("advanceForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isAccountant) return;
+    function computeAdvanceStats(advId) {
+      const adv = advances.find(a => a.id === advId) || null;
+      const advExpenses = adv ? expenses.filter(e => e.advanceId === adv.id) : [];
+      const spent = advExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+      const received = adv ? Number(adv.amount) || 0 : 0;
+      const left = received - spent;
+      return { adv, advExpenses, spent, received, left };
+    }
 
-      const saveBtn = document.getElementById("saveBtn");
-      saveBtn.disabled = true;
-      saveBtn.textContent = "جاري الحفظ...";
-
+    function renderAll() {
       try {
-        await addDoc(collection(db, "advances"), {
-          empName: document.getElementById("empName").value.trim(),
-          amount: Number(document.getElementById("amount").value),
-          projectNote: document.getElementById("projectNote").value.trim(),
-          date: document.getElementById("advanceDate").value,
-          status: "unpaid",
-          createdAt: serverTimestamp()
+        if (!advances.some(a => a.id === selectedAdvId)) {
+          selectedAdvId = advances[0]?.id || null;
+        }
+
+        $("advPick").innerHTML = advances.length
+          ? advances.map(a =>
+              `<option value="${esc(a.id)}" ${a.id === selectedAdvId ? "selected" : ""}>${esc(a.num)} — ${esc(a.title)} (${fmt(a.amount)})</option>`
+            ).join("")
+          : `<option value="">لا توجد سلفة مسجلة</option>`;
+
+        const { adv, advExpenses, spent, received, left } = computeAdvanceStats(selectedAdvId);
+
+        $("activeAdvTitle").textContent = adv ? adv.title : "-";
+        $("activeAdvDate").textContent = adv ? adv.date : "-";
+        $("nIn").textContent = fmt(received);
+        $("nOut").textContent = fmt(spent);
+        $("nLeft").textContent = fmt(left);
+        $("nLeft").className = left < 0 ? "neg" : "";
+        $("expAdvHeaderNote").textContent = adv ? `(${adv.num} — ${adv.title})` : "";
+
+        // تنبيه التجاوز أو الاقتراب من النفاذ
+        const banner = $("statusBanner");
+        if (!adv || received <= 0) {
+          banner.className = "status-banner hidden";
+          banner.textContent = "";
+        } else if (left < 0) {
+          banner.className = "status-banner banner-danger";
+          banner.textContent = `تنبيه: المصروف تجاوز المبلغ المستلم بمقدار (${fmt(Math.abs(left))}).`;
+        } else if (left <= received * 0.15) {
+          banner.className = "status-banner banner-warn";
+          banner.textContent = `تنبيه: المتبقي من السلفة قارب على النفاذ (${fmt(left)}).`;
+        } else {
+          banner.className = "status-banner hidden";
+          banner.textContent = "";
+        }
+
+        const pct = received > 0 ? Math.min(100, Math.max(0, (spent / received) * 100)) : 0;
+        $("pctBar").style.width = `${pct}%`;
+        $("pctBar").style.background = left < 0 ? "#fca5a5" : "#4ade80";
+
+        // إجماليات التصنيفات الثلاثة للسلفة الحالية
+        const catSums = { "أشخاص": 0, "أكل": 0, "مواد بناء": 0 };
+        advExpenses.forEach(e => {
+          if (Object.prototype.hasOwnProperty.call(catSums, e.cat)) {
+            catSums[e.cat] += Number(e.amount) || 0;
+          }
         });
-        e.target.reset();
-        advanceDateInput.valueAsDate = new Date();
+
+        $("chips").innerHTML = ["الكل", ...CATS].map(c => {
+          const isActive = c === selectedCat ? "on" : "";
+          const totalPart = c === "الكل" ? "" : ` · ${fmt(catSums[c])}`;
+          return `<button type="button" class="chip ${isActive}" data-cat="${esc(c)}">${esc(c)}${totalPart}</button>`;
+        }).join("");
+
+        $("chips").querySelectorAll(".chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            selectedCat = chip.getAttribute("data-cat") || "الكل";
+            renderAll();
+          });
+        });
+
+        const needle = searchQuery.trim().toLowerCase();
+        const filteredRows = advExpenses.filter(e => {
+          const matchCategory = selectedCat === "الكل" || e.cat === selectedCat;
+          const matchRecipient = !needle || String(e.recipient || "").toLowerCase().includes(needle);
+          const matchDate = !dateFilter || String(e.date || "") === dateFilter;
+          return matchCategory && matchRecipient && matchDate;
+        });
+
+        $("countLabel").textContent = `عدد المصروفات: ${filteredRows.length}`;
+
+        const tbody = $("expBody");
+        if (!adv) {
+          tbody.innerHTML = `<tr><td colspan="5" class="empty">أضف سلفة جديدة للبدء بتسجيل المصروفات.</td></tr>`;
+        } else if (!filteredRows.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="empty">لا توجد مصروفات مطابقة للتصفية أو البحث الحالي.</td></tr>`;
+        } else {
+          tbody.innerHTML = filteredRows.map(e => {
+            const actionTd = isAccountant
+              ? `<td><button type="button" class="btn sm red" data-del-exp="${esc(e.id)}">حذف</button></td>`
+              : "";
+            return `
+              <tr>
+                <td>${esc(e.date)}</td>
+                <td><span class="cat-badge">${esc(e.cat)}</span></td>
+                <td><strong>${esc(e.recipient)}</strong></td>
+                <td class="amt">${fmt(e.amount)}</td>
+                ${actionTd}
+              </tr>
+            `;
+          }).join("");
+
+          tbody.querySelectorAll("[data-del-exp]").forEach(btn => {
+            const expId = btn.getAttribute("data-del-exp");
+            btn.addEventListener("click", () => deleteExpenseItem(expId));
+          });
+        }
+
+        renderAuditLog();
+        updatePrintSheet(adv, filteredRows, received, spent, left);
       } catch (err) {
-        alert("حدث خطأ أثناء الحفظ: تأكد من صلاحيات الحساب.");
-      } finally {
-        saveBtn.disabled = false;
-        saveBtn.textContent = "حفظ السلفة";
+        console.error("Render error:", err);
       }
-    });
+    }
 
-    // تحديث الحالة أو الحذف (للمحاسب فقط)
-    window.toggleStatus = async (id, currentStatus) => {
-      if (!isAccountant) return;
-      const newStatus = currentStatus === "paid" ? "unpaid" : "paid";
-      await updateDoc(doc(db, "advances", id), { status: newStatus });
-    };
-
-    window.deleteRecord = async (id) => {
-      if (!isAccountant) return;
-      if (confirm("هل أنت متأكد من حذف هذه السلفة نهائياً؟")) {
-        await deleteDoc(doc(db, "advances", id));
-      }
-    };
-
-    // البحث الفوري
-    document.getElementById("searchInput").addEventListener("input", renderData);
-
-    // عرض الإحصائيات والجدول
-    function renderData() {
-      const term = document.getElementById("searchInput").value.trim().toLowerCase();
-      let totalAll = 0, totalPaid = 0, totalUnpaid = 0;
-
-      allRecords.forEach(item => {
-        const val = Number(item.amount) || 0;
-        totalAll += val;
-        if (item.status === "paid") totalPaid += val;
-        else totalUnpaid += val;
-      });
-
-      document.getElementById("totalAll").textContent = totalAll.toLocaleString();
-      document.getElementById("totalPaid").textContent = totalPaid.toLocaleString();
-      document.getElementById("totalUnpaid").textContent = totalUnpaid.toLocaleString();
-
-      const filtered = allRecords.filter(item =>
-        (item.empName || "").toLowerCase().includes(term) ||
-        (item.projectNote || "").toLowerCase().includes(term)
-      );
-
-      const tbody = document.getElementById("advancesTable");
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">لا توجد سجلات مطابقة.</td></tr>`;
+    function renderAuditLog() {
+      if (!advances.length) {
+        $("auditLog").innerHTML = `<div class="empty">لا توجد سلف محفوظة في سجل المراجعة والتدقيق.</div>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map(item => {
-        const isPaid = item.status === "paid";
-        const badge = isPaid
-          ? `<span class="status-badge status-paid">مسددة</span>`
-          : `<span class="status-badge status-unpaid">غير مسددة</span>`;
-
-        const adminActions = isAccountant ? `
-          <td>
-            <div class="actions">
-              <button class="btn btn-sm ${isPaid ? 'btn-outline' : 'btn-success'}" onclick="toggleStatus('${item.id}', '${item.status}')">
-                ${isPaid ? 'إلغاء التسديد' : 'تسديد'}
-              </button>
-              <button class="btn btn-sm btn-danger" onclick="deleteRecord('${item.id}')">حذف</button>
-            </div>
-          </td>
-        ` : "";
+      $("auditLog").innerHTML = advances.map((a, idx) => {
+        const advSpent = expenses
+          .filter(e => e.advanceId === a.id)
+          .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const rem = (Number(a.amount) || 0) - advSpent;
+        const isCurrent = a.id === selectedAdvId;
+        const stateLabel = isCurrent
+          ? "السلفة المفتوحة حالياً"
+          : (idx > 0 || a.archived ? "محفوظة للمراجعة والتدقيق" : "مسجلة");
 
         return `
-          <tr>
-            <td><strong>${escapeHtml(item.empName)}</strong></td>
-            <td><strong>${Number(item.amount).toLocaleString()}</strong></td>
-            <td>${escapeHtml(item.projectNote)}</td>
-            <td>${escapeHtml(item.date)}</td>
-            <td>${badge}</td>
-            ${adminActions}
-          </tr>
+          <div class="audit-item ${isCurrent ? "current" : ""}">
+            <div>
+              <b>${esc(a.num)} — ${esc(a.title)}</b>
+              <small>التاريخ: <strong>${esc(a.date)}</strong> · الحالة: <strong>${esc(stateLabel)}</strong></small>
+              <small>المستلم: <strong>${fmt(a.amount)}</strong></small>
+              <small>المصروف: <strong>${fmt(advSpent)}</strong></small>
+              <small class="${rem < 0 ? "neg" : ""}">المتبقي: <strong>${fmt(rem)}</strong></small>
+            </div>
+            <div class="audit-actions">
+              <button type="button" class="btn sm ${isCurrent ? "sec" : ""}" data-select-adv="${esc(a.id)}">
+                ${isCurrent ? "محددة حالياً" : "فتح للمراجعة"}
+              </button>
+              <button type="button" class="btn sm sec" data-print-adv="${esc(a.id)}">طباعة</button>
+            </div>
+          </div>
         `;
       }).join("");
+
+      $("auditLog").querySelectorAll("[data-select-adv]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAdvId = btn.getAttribute("data-select-adv");
+          selectedCat = "الكل";
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showNotice("تم فتح السلفة المحددة.");
+        });
+      });
+
+      $("auditLog").querySelectorAll("[data-print-adv]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAdvId = btn.getAttribute("data-print-adv");
+          selectedCat = "الكل";
+          renderAll();
+          window.print();
+        });
+      });
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function updatePrintSheet(adv, rows, received, spent, left) {
+      $("pPrintDate").textContent = `تاريخ الطباعة: ${getLocalDateISO()}`;
+      $("pNum").textContent = adv ? adv.num : "-";
+      $("pTitle").textContent = adv ? adv.title : "-";
+      $("pDate").textContent = adv ? adv.date : "-";
+      $("pIn").textContent = fmt(received);
+      $("pOut").textContent = fmt(spent);
+      $("pLeft").textContent = fmt(left);
+
+      if (!rows.length) {
+        $("pRows").innerHTML = `<tr><td colspan="4" style="text-align:center;">لا توجد مصروفات مسجلة في هذه السلفة</td></tr>`;
+        return;
+      }
+
+      $("pRows").innerHTML = rows.map(e => `
+        <tr>
+          <td>${esc(e.date)}</td>
+          <td>${esc(e.cat)}</td>
+          <td>${esc(e.recipient)}</td>
+          <td>${fmt(e.amount)}</td>
+        </tr>
+      `).join("");
     }
+
+    $("openNewAdvBtn").addEventListener("click", () => {
+      if (!isAccountant) {
+        openModal("إضافة سلفة جديدة متاحة لحساب المحاسب فقط.");
+        return;
+      }
+      $("newAdvCard").classList.remove("hidden");
+      if (!$("aNum").value) $("aNum").value = nextAdvanceCode();
+      $("aNum").focus();
+    });
+
+    $("cancelNewAdvBtn").addEventListener("click", () => {
+      $("newAdvCard").classList.add("hidden");
+    });
+
+    $("advPick").addEventListener("change", e => {
+      selectedAdvId = e.target.value || null;
+      selectedCat = "الكل";
+      renderAll();
+    });
+
+    $("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    $("dateFilterInput").addEventListener("input", e => {
+      dateFilter = e.target.value;
+      $("clearDateBtn").classList.toggle("hidden", !dateFilter);
+      renderAll();
+    });
+
+    $("clearDateBtn").addEventListener("click", () => {
+      dateFilter = "";
+      $("dateFilterInput").value = "";
+      $("clearDateBtn").classList.add("hidden");
+      renderAll();
+    });
+
+    // إضافة سلفة جديدة مع الإبقاء على السلف السابقة في سجل المراجعة والتدقيق دون دمج الأرصدة
+    $("advForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isAccountant) return;
+
+      const num = $("aNum").value.trim();
+      const title = $("aTitle").value.trim();
+      const amount = Number($("aAmount").value);
+      const date = $("aDate").value;
+
+      if (!num || !title || !Number.isFinite(amount) || amount <= 0 || !date) {
+        await openModal("يرجى إدخال جميع بيانات السلفة ومبلغ أكبر من صفر.");
+        return;
+      }
+
+      const btn = $("saveAdvBtn");
+      btn.disabled = true;
+
+      try {
+        if (mode === "demo") {
+          advances = advances.map(item => ({ ...item, archived: true }));
+          const newId = "adv-" + Date.now();
+          advances.unshift({
+            id: newId,
+            num,
+            title,
+            amount,
+            date,
+            archived: false
+          });
+          selectedAdvId = newId;
+          selectedCat = "الكل";
+          saveStoredData();
+          e.target.reset();
+          $("aNum").value = nextAdvanceCode();
+          setDefaultDates();
+          $("newAdvCard").classList.add("hidden");
+          renderAll();
+          showNotice("تمت إضافة السلفة الجديدة وحفظ السلف السابقة للمراجعة والتدقيق.");
+        } else if (mode === "firebase" && db) {
+          const ref = await addDoc(collection(db, "advances"), {
+            num,
+            title,
+            amount,
+            date,
+            archived: false,
+            createdAt: serverTimestamp()
+          });
+          selectedAdvId = ref.id;
+          selectedCat = "الكل";
+          e.target.reset();
+          $("aNum").value = nextAdvanceCode();
+          setDefaultDates();
+          $("newAdvCard").classList.add("hidden");
+          showNotice("تم حفظ السلفة الجديدة في قاعدة البيانات.");
+        }
+      } catch (err) {
+        console.error("Add advance error:", err);
+        await openModal("تعذر حفظ السلفة، تحقق من الاتصال أو الصلاحيات.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // إضافة مصروف بالحقول الأربعة المحددة
+    $("expForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isAccountant) return;
+
+      if (!selectedAdvId) {
+        await openModal("أضف سلفة أولاً قبل تسجيل أي مصروف.");
+        return;
+      }
+
+      const recipient = $("eRecipient").value.trim();
+      const cat = $("eCat").value;
+      const date = $("eDate").value;
+      const amount = Number($("eAmount").value);
+
+      if (!recipient || !CATS.includes(cat) || !date || !Number.isFinite(amount) || amount <= 0) {
+        await openModal("يرجى التحقق من صحة المستلم ونوع الصرف وتاريخ الاستلام والمبلغ.");
+        return;
+      }
+
+      const stats = computeAdvanceStats(selectedAdvId);
+      if (amount > stats.left) {
+        const confirmed = await openModal("مبلغ المصروف أكبر من الرصيد المتبقي في السلفة الحالية. هل تريد المتابعة؟", true);
+        if (!confirmed) return;
+      }
+
+      const btn = $("saveExpBtn");
+      btn.disabled = true;
+
+      try {
+        if (mode === "demo") {
+          expenses.unshift({
+            id: "exp-" + Date.now(),
+            advanceId: selectedAdvId,
+            recipient,
+            cat,
+            date,
+            amount
+          });
+          saveStoredData();
+          e.target.reset();
+          setDefaultDates();
+          renderAll();
+          showNotice("تم تسجيل المصروف وتحديث الأرقام والجدول.");
+        } else if (mode === "firebase" && db) {
+          await addDoc(collection(db, "expenses"), {
+            advanceId: selectedAdvId,
+            recipient,
+            cat,
+            date,
+            amount,
+            createdAt: serverTimestamp()
+          });
+          e.target.reset();
+          setDefaultDates();
+          showNotice("تم تسجيل المصروف في قاعدة البيانات.");
+        }
+      } catch (err) {
+        console.error("Add expense error:", err);
+        await openModal("تعذر حفظ المصروف، تحقق من الاتصال أو الصلاحيات.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function deleteExpenseItem(expId) {
+      if (!isAccountant || !expId) return;
+      const confirmed = await openModal("هل تريد حذف هذا المصروف؟", true);
+      if (!confirmed) return;
+
+      try {
+        if (mode === "demo") {
+          expenses = expenses.filter(e => e.id !== expId);
+          saveStoredData();
+          renderAll();
+          showNotice("تم حذف المصروف.");
+        } else if (mode === "firebase" && db) {
+          await deleteDoc(doc(db, "expenses", expId));
+          showNotice("تم حذف المصروف من قاعدة البيانات.");
+        }
+      } catch (err) {
+        console.error("Delete expense error:", err);
+        await openModal("تعذر حذف المصروف.");
+      }
+    }
+
+    $("delAdvBtn").addEventListener("click", async () => {
+      if (!isAccountant || !selectedAdvId) return;
+      const confirmed = await openModal("هل تريد حذف السلفة المحددة وجميع مصروفاتها؟", true);
+      if (!confirmed) return;
+
+      const targetId = selectedAdvId;
+      try {
+        if (mode === "demo") {
+          advances = advances.filter(a => a.id !== targetId);
+          expenses = expenses.filter(e => e.advanceId !== targetId);
+          selectedAdvId = advances[0]?.id || null;
+          $("aNum").value = nextAdvanceCode();
+          saveStoredData();
+          renderAll();
+          showNotice("تم حذف السلفة ومصروفاتها.");
+        } else if (mode === "firebase" && db) {
+          const related = expenses.filter(e => e.advanceId === targetId);
+          await Promise.all(related.map(e => deleteDoc(doc(db, "expenses", e.id))));
+          await deleteDoc(doc(db, "advances", targetId));
+          showNotice("تم حذف السلفة ومصروفاتها من قاعدة البيانات.");
+        }
+      } catch (err) {
+        console.error("Delete advance error:", err);
+        await openModal("تعذر حذف السلفة.");
+      }
+    });
+
+    $("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    $("resetDemoBtn").addEventListener("click", async () => {
+      if (mode !== "demo") return;
+      const confirmed = await openModal("إعادة ضبط البيانات التجريبية إلى الحالة الافتراضية؟", true);
+      if (!confirmed) return;
+      const sample = initialSampleData();
+      advances = sample.advances;
+      expenses = sample.expenses;
+      selectedAdvId = advances[0]?.id || null;
+      selectedCat = "الكل";
+      searchQuery = "";
+      dateFilter = "";
+      $("searchInput").value = "";
+      $("dateFilterInput").value = "";
+      $("clearDateBtn").classList.add("hidden");
+      $("aNum").value = nextAdvanceCode();
+      saveStoredData();
+      renderAll();
+      showNotice("تمت إعادة ضبط البيانات التجريبية.");
+    });
   </script>
 </body>
 </html>
